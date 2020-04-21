@@ -14,7 +14,30 @@
 + index on `username, unique: true`
 + index on `email, unique: true`
 + index on `session_token, unique: true`
-  
+
+## `groups`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `name`            | string    | not null                  |
+| `description`     | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+## `members`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `user_id`         | integer   | not null, indexed         |
+| `group_id`       | integer    | not null, indexed         |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
++ `user_id` references `users`
++ `group_id` references `groups`
++ index on `user_id`
++ index on `group_id`
+
 ## `expenses`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -41,6 +64,7 @@
 
 + `owner_id` references `users`
 + index on `owner_id`
++ index on `expense_id`
   
 ## `friendships`
 | column name       | data type | details                        |
