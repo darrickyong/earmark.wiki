@@ -21,7 +21,7 @@
 | `id`                 | integer   | not null, primary key          |
 | `name`               | string    | not null                       |
 | `owner_id`           | integer   | not null, indexed, foreign key |
-| `date`               | date      | not null,                      |
+| `date`               | date      | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -35,7 +35,7 @@
 | `name`               | string    | not null                       |
 | `owner_id`           | integer   | not null, indexed, foreign key |
 | `expense_id`         | integer   | not null, indexed              |
-| `date`               | date      | not null,                      |
+| `date`               | date      | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
@@ -59,7 +59,7 @@
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
-| `title`           | string    | not null                       |
+| `title`           | string    |                                |
 | `body`            | text      | not null                       |
 | `author_id`       | integer   | not null, indexed, foreign key |             
 | `expense_id`      | integer   | not null, indexed, foreign key |
