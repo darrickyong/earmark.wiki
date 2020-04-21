@@ -15,14 +15,18 @@
 + index on `email, unique: true`
 + index on `session_token, unique: true`
 
-## `groups`
-| column name       | data type | details                   |
-|:------------------|:---------:|:--------------------------|
-| `id`              | integer   | not null, primary key     |
-| `name`            | string    | not null                  |
-| `description`     | string    | not null                  |
-| `created_at`      | datetime  | not null                  |
-| `updated_at`      | datetime  | not null                  |
+## `friendships`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `user_id`         | integer   | not null, indexed, foreign key |
+| `friend_id`       | integer   | not null, indexed, foreign key |             
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `user_id` references `users`  
++ `friend_id` references `users`
++ index on `[:user_id, :friend_id], unique: true`
 
 ## `members`
 | column name       | data type | details                   |
@@ -37,6 +41,15 @@
 + `group_id` references `groups`
 + index on `user_id`
 + index on `group_id`
+
+## `groups`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `name`            | string    | not null                  |
+| `description`     | string    | not null                  |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
 
 ## `expenses`
 | column name          | data type | details                        |
@@ -65,19 +78,6 @@
 + `owner_id` references `users`
 + index on `owner_id`
 + index on `expense_id`
-  
-## `friendships`
-| column name       | data type | details                        |
-|:------------------|:---------:|:-------------------------------|
-| `id`              | integer   | not null, primary key          |
-| `user_id`         | integer   | not null, indexed, foreign key |
-| `friend_id`       | integer   | not null, indexed, foreign key |             
-| `created_at`      | datetime  | not null                       |
-| `updated_at`      | datetime  | not null                       |
-
-+ `user_id` references `users`  
-+ `friend_id` references `users`
-+ index on `[:user_id, :friend_id], unique: true`
 
 ## `comments`
 | column name       | data type | details                        |
