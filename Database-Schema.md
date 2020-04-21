@@ -56,12 +56,13 @@
 | `id`                 | integer   | not null, primary key          |
 | `name`               | string    | not null                       |
 | `payer_id`           | integer   | not null, indexed, foreign key |
-| `expense_id`         | integer   | not null, indexed              |
+| `expense_id`         | integer   | not null, indexed, foreign key |
 | `date`               | date      | not null                       |
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 
 + `payer_id` references `users`
++ `expense_id` references `expenses`
 + index on `payer_id`
 + index on `expense_id`
 
