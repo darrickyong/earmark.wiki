@@ -60,7 +60,7 @@
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `title`           | string    | not null                       |
-| `body`            | string    | not null                       |
+| `body`            | text      | not null                       |
 | `author_id`       | integer   | not null, indexed, foreign key |             
 | `expense_id`      | integer   | not null, indexed, foreign key |
 | `created_at`      | datetime  | not null                       |
@@ -68,3 +68,5 @@
 
 + `author_id` references `users`
 + `expense_id` references `expenses`
++ index on `author_id`
++ index on `expense_id`
