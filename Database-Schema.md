@@ -27,16 +27,44 @@
 
 + `owner_id` references `users`
 + index on `owner_id`
+
+## `transactions`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `name`               | string    | not null                       |
+| `owner_id`           | integer   | not null, indexed, foreign key |
+| `expense_id`         | integer   | not null, indexed              |
+| `date`               | date      | not null,                      |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `owner_id` references `users`
++ index on `owner_id`
   
 ## `friendships`
 | column name       | data type | details                        |
 |:------------------|:---------:|:-------------------------------|
 | `id`              | integer   | not null, primary key          |
 | `user_id`         | integer   | not null, indexed, foreign key |
-| `friend_id`       | integer   | not null, indexed              |             
+| `friend_id`       | integer   | not null, indexed, foreign key |             
 | `created_at`      | datetime  | not null                       |
 | `updated_at`      | datetime  | not null                       |
 
 + `user_id` references `users`  
 + `friend_id` references `users`
 + index on `[:user_id, :friend_id], unique: true`
+
+## `comments`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `title`           | string    | not null                       |
+| `body`            | string    | not null                       |
+| `author_id`       | integer   | not null, indexed, foreign key |             
+| `expense_id`      | integer   | not null, indexed, foreign key |
+| `created_at`      | datetime  | not null                       |
+| `updated_at`      | datetime  | not null                       |
+
++ `author_id` references `users`
++ `expense_id` references `expenses`
