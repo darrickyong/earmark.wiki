@@ -50,7 +50,6 @@
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
 | `id`                 | integer   | not null, primary key          |
-| `name`               | string    | not null                       |
 | `amount`             | integer   | not null                       |
 | `payer_id`           | integer   | not null, indexed, foreign key |
 | `expense_id`         | integer   | not null, indexed, foreign key |
@@ -69,8 +68,8 @@
 | `id`              | integer   | not null, primary key                      |
 | `title`           | string    |                                            |
 | `body`            | text      | not null                                   |
-| `author_id`       | integer   | not null, indexed, foreign key             |             
-| `commentable`     | string    | not null, polymorphic table                |
+| `author_id`       | integer   | not null, indexed, foreign key             |      
+| `commentable_type`| string    | not null, polymorphic table                |
 | `commentable_id`  | integer   | not null, indexed, polymorphic foreign key |
 | `created_at`      | datetime  | not null                                   |
 | `updated_at`      | datetime  | not null                                   |
@@ -110,3 +109,4 @@
 + index on `group_id`
 
 # Associations
+--- Work In Progress ---
