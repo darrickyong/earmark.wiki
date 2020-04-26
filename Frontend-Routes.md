@@ -1,5 +1,4 @@
-# Frontend Routes
-Our components are organized as follows:
+Components are organized as follows:
 
 + `Root`
   + `/signup`
