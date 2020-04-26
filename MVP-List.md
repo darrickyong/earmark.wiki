@@ -1,3 +1,5 @@
+earmark is a great way to share expenses with friends and family.
+
 ### **1. Account Creation and Login** (04/29/2020)
 
 Users should be able to:
