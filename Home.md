@@ -7,4 +7,4 @@ Welcome to the earmark Wiki!
 + [Sample State Shape](https://github.com/darrickyong/earmark/wiki/Sample-State-Shape)
 
 
-Please feel free to visit the [live site](https://github.com/darrickyong/earmark).
+Please feel free to visit the [live site](https://ear-mark.herokuapp.com/#/).
